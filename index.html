@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark" data-ui-mode="pro" data-key-size="medium" data-tools-hidden="false" data-hud-hidden="false" data-staff-hidden="false">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Piano Studio Pro — Chơi & Học Piano Hiện Đại</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Ambient Background Orbs for Glassmorphism -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Top Studio Header -->
+    <header class="topbar glass-panel">
+      <div class="topbar-left">
+        <div class="brand">
+          <div class="brand-text">
+            <span class="brand-title">Piano Studio</span>
+            <span class="brand-badge">PRO</span>
+          </div>
+        </div>
+
+        <!-- Compact Song Picker Trigger -->
+        <button id="btn-song-library" class="btn btn-surface song-trigger" title="Chọn hoặc nhập bài hát">
+          <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9 18V5l12-2v13" />
+            <circle cx="6" cy="18" r="3" />
+            <circle cx="18" cy="16" r="3" />
+          </svg>
+          <span id="current-song-name" class="song-name-label" data-i18n="chooseSong">Chọn bài hát</span>
+          <svg class="svg-chevron" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9" /></svg>
+        </button>
+      </div>
+
+      <!-- Transport & Recorder Controls -->
+      <div class="topbar-center">
+        <div class="transport-group" role="group" aria-label="Điều khiển phát nhạc">
+          <button id="btn-play-pause" class="btn btn-primary" disabled title="Phát / Tạm dừng">
+            <svg id="play-svg" class="svg-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <polygon points="6 4 20 12 6 20 6 4" />
+            </svg>
+            <span id="play-label" class="btn-label-resp" data-i18n="play">Phát</span>
+          </button>
+          <button id="btn-stop-song" class="btn btn-surface" disabled title="Dừng">
+            <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="6" y="6" width="12" height="12" rx="2" />
+            </svg>
+            <span class="btn-label-resp" data-i18n="stop">Dừng</span>
+          </button>
+          <button id="btn-wait-mode" class="btn btn-surface btn-toggle active" title="Chờ nốt">
+            <span class="dot"></span>
+            <svg class="svg-icon show-narrow" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <polyline points="12 7 12 12 15 14" />
+            </svg>
+            <span class="btn-label-resp" data-i18n="waitMode">Chờ nốt</span>
+          </button>
+        </div>
+
+        <!-- Recorder Group -->
+        <div class="recorder-group" role="group" aria-label="Thu âm">
+          <button id="btn-record" class="btn btn-surface btn-rec" title="Thu âm">
+            <span class="rec-dot"></span>
+            <span class="btn-label-resp" data-i18n="record">Thu</span>
+          </button>
+          <button id="btn-play-recording" class="btn btn-surface" disabled title="Nghe lại">
+            <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <polygon points="6 4 20 12 6 20 6 4" />
+            </svg>
+            <span id="play-rec-label" class="btn-label-resp" data-i18n="playRec">Nghe lại</span>
+          </button>
+          <button id="btn-export-recording" class="btn btn-surface" disabled title="Lưu bản thu">
+            <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            <span class="btn-label-resp" data-i18n="saveRec">Lưu</span>
+          </button>
+          <span id="rec-timer" class="mono rec-timer hidden">00:00</span>
+        </div>
+      </div>
+
+      <!-- Right Actions: Display Dropdown + Gear Settings Dropdown -->
+      <div class="topbar-right">
+        <!-- Display / Mode Custom Dropdown -->
+        <div class="custom-select custom-select-topbar" id="dd-display">
+          <button type="button" class="cs-trigger cs-trigger-topbar" aria-haspopup="true" aria-expanded="false" title="Chế độ & Hiển thị">
+            <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1.5" />
+              <rect x="14" y="3" width="7" height="7" rx="1.5" />
+              <rect x="3" y="14" width="7" height="7" rx="1.5" />
+              <rect x="14" y="14" width="7" height="7" rx="1.5" />
+            </svg>
+            <span class="cs-label btn-label-resp" id="display-mode-label" data-i18n="modePro">Cầu kì</span>
+            <svg class="svg-chevron btn-label-resp" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9" /></svg>
+          </button>
+          <div class="cs-menu cs-menu-down cs-menu-right dd-panel glass-panel">
+            <div class="dd-section-title" data-i18n="displayMenu">Hiển thị</div>
+            <div class="dd-mode-pills">
+              <button type="button" class="cs-option mode-opt selected" data-mode="pro" data-i18n="modePro">Cầu kì</button>
+              <button type="button" class="cs-option mode-opt" data-mode="simple" data-i18n="modeSimple">Đơn giản</button>
+              <button type="button" class="cs-option mode-opt" data-mode="improv" data-i18n="modeImprov">Ngẫu hứng</button>
+            </div>
+            <div class="dd-divider"></div>
+            <button type="button" class="cs-option dd-check-opt active" id="opt-show-hud">
+              <span data-i18n="showHud">Hiện thông số (HUD)</span>
+              <span class="check-dot"></span>
+            </button>
+            <button type="button" class="cs-option dd-check-opt active" id="opt-show-tools">
+              <span data-i18n="showTools">Hiện thanh công cụ</span>
+              <span class="check-dot"></span>
+            </button>
+            <button type="button" class="cs-option dd-check-opt active" id="opt-show-staff">
+              <span data-i18n="showStaff">Hiện khuôn nhạc</span>
+              <span class="check-dot"></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Settings Gear Dropdown (Theme + Language) -->
+        <div class="custom-select custom-select-topbar" id="dd-settings">
+          <button type="button" class="cs-trigger cs-trigger-topbar" aria-haspopup="true" aria-expanded="false" title="Cài đặt">
+            <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+            </svg>
+            <span class="btn-label-resp" data-i18n="settingsMenu">Cài đặt</span>
+          </button>
+          <div class="cs-menu cs-menu-down cs-menu-right dd-panel glass-panel">
+            <div class="dd-section-title" data-i18n="themeTitle">Giao diện</div>
+            <div class="dd-segmented">
+              <button type="button" class="cs-option theme-opt selected" data-theme="dark" data-i18n="themeDark">Tối</button>
+              <button type="button" class="cs-option theme-opt" data-theme="light" data-i18n="themeLight">Sáng</button>
+            </div>
+            <div class="dd-divider"></div>
+            <div class="dd-section-title" data-i18n="langTitle">Ngôn ngữ</div>
+            <div class="dd-segmented">
+              <button type="button" class="cs-option lang-opt selected" data-lang="vi">Tiếng Việt</button>
+              <button type="button" class="cs-option lang-opt" data-lang="en">English</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Stage -->
+    <main class="main-stage">
+      <!-- Info & Frequency HUD -->
+      <section class="hud-bar">
+        <div class="hud-card glass-panel note-readout">
+          <div class="hud-label" data-i18n="hudNoteFreq">Nốt & Tần số (Hz)</div>
+          <div class="hud-value-row">
+            <span id="hud-note" class="hud-note mono">—</span>
+            <span id="hud-freq" class="hud-freq mono">0.00 Hz</span>
+          </div>
+        </div>
+
+        <div class="hud-card glass-panel chord-readout">
+          <div class="hud-label" data-i18n="hudChordMidi">Hợp âm / MIDI</div>
+          <div class="hud-value-row">
+            <span id="hud-chord" class="hud-chord">—</span>
+            <span id="hud-midi" class="hud-midi mono">MIDI: —</span>
+          </div>
+        </div>
+
+        <div class="hud-card glass-panel practice-readout">
+          <div class="hud-label" data-i18n="hudProgress">Tiến độ luyện tập</div>
+          <div class="hud-value-row">
+            <span id="hud-score" class="mono">0 / 0</span>
+            <span id="hud-accuracy" class="badge-pill" data-i18n="hudReady">Sẵn sàng</span>
+          </div>
+        </div>
+
+        <div class="hud-card glass-panel visualizer-card">
+          <div class="hud-label">
+            <span data-i18n="hudSpectrum">Phổ âm thanh</span>
+            <span id="hud-tuning-badge" class="mono tuning-pill">A4 = 440 Hz</span>
+          </div>
+          <canvas id="visualizer-canvas" aria-label="Biểu đồ tần số âm thanh"></canvas>
+        </div>
+      </section>
+
+      <!-- Scrolling Grand Staff Area (Non-overlapping toolbar + canvas) -->
+      <section class="staff-stage glass-panel" aria-label="Khuôn nhạc chạy nốt">
+        <div class="staff-toolbar">
+          <div class="staff-legend">
+            <span class="legend-item"><i class="swatch treble"></i> <span data-i18n="legendTreble">Tay phải (Sol)</span></span>
+            <span class="legend-item"><i class="swatch bass"></i> <span data-i18n="legendBass">Tay trái (Fa)</span></span>
+            <span class="legend-item hide-sm"><i class="swatch hit"></i> <span data-i18n="legendHit">Đường bấm</span></span>
+          </div>
+          <div class="staff-quick-controls">
+            <label class="inline-control">
+              <span data-i18n="speed">Tốc độ</span>
+              <input id="speed-slider" type="range" min="0.4" max="1.6" step="0.1" value="1.0" />
+              <span id="speed-value" class="mono">1.0x</span>
+            </label>
+            <button id="btn-loop-song" class="btn btn-xs btn-surface" data-i18n="loop">Lặp</button>
+          </div>
+        </div>
+        <div class="staff-canvas-wrap">
+          <canvas id="staff-canvas"></canvas>
+          <div id="staff-empty-hint" class="staff-empty-hint">
+            <p data-i18n="emptyHintMain">Chọn một bài hát kinh điển ở góc trên hoặc tự do chơi trên phím đàn bên dưới.</p>
+            <p class="sub-hint" data-i18n="emptyHintSub">Mẹo: Bật Chờ nốt để khuôn nhạc đợi bạn bấm đúng phím trước khi chạy tiếp.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Live Reactive Visualizer Stage (Shown in Free Improv Mode) -->
+      <section class="improv-stage glass-panel" aria-label="Không gian ngẫu hứng">
+        <span class="improv-overlay-label" data-i18n="modeImprov">Ngẫu hứng</span>
+        <canvas id="improv-canvas"></canvas>
+      </section>
+
+      <!-- Collapsible Pro Tools Bar -->
+      <section id="tools-panel" class="tools-panel glass-panel">
+        <!-- Instrument Custom Dropdown -->
+        <div class="tool-group">
+          <span class="tool-label" data-i18n="toolInstrument">Âm sắc</span>
+          <div class="custom-select" id="cs-instrument" data-value="grand">
+            <button type="button" class="cs-trigger" aria-haspopup="listbox" aria-expanded="false">
+              <span class="cs-label">Grand Piano</span>
+              <svg class="svg-chevron" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9" /></svg>
+            </button>
+            <div class="cs-menu glass-panel" role="listbox">
+              <button type="button" class="cs-option selected" data-value="grand" role="option">Grand Piano</button>
+              <button type="button" class="cs-option" data-value="epiano" role="option">Electric Piano</button>
+              <button type="button" class="cs-option" data-value="synth" role="option">Warm Synth</button>
+              <button type="button" class="cs-option" data-value="musicbox" role="option">Music Box</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Key Size Custom Dropdown -->
+        <div class="tool-group">
+          <span class="tool-label" data-i18n="toolKeySize">Cỡ phím đàn</span>
+          <div class="custom-select" id="cs-keysize" data-value="medium">
+            <button type="button" class="cs-trigger" aria-haspopup="listbox" aria-expanded="false">
+              <span class="cs-label" data-i18n="sizeMedium">Vừa (Chuẩn)</span>
+              <svg class="svg-chevron" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9" /></svg>
+            </button>
+            <div class="cs-menu glass-panel" role="listbox">
+              <button type="button" class="cs-option" data-value="compact" role="option" data-i18n="sizeCompact">Nhỏ (Gọn)</button>
+              <button type="button" class="cs-option selected" data-value="medium" role="option" data-i18n="sizeMedium">Vừa (Chuẩn)</button>
+              <button type="button" class="cs-option" data-value="large" role="option" data-i18n="sizeLarge">Lớn (Dễ bấm)</button>
+              <button type="button" class="cs-option" data-value="xl" role="option" data-i18n="sizeXl">Rộng (Studio)</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tuning -->
+        <div class="tool-group">
+          <label class="tool-label" for="tuning-slider"><span data-i18n="toolTuning">Tần số A4:</span> <span id="tuning-val" class="mono">440</span> Hz</label>
+          <div class="inline-row">
+            <input id="tuning-slider" type="range" min="415" max="466" step="1" value="440" />
+            <button id="btn-tuning-432" class="btn btn-xs btn-surface">432</button>
+            <button id="btn-tuning-440" class="btn btn-xs btn-surface">440</button>
+          </div>
+        </div>
+
+        <!-- Metronome -->
+        <div class="tool-group">
+          <div class="tool-label">
+            <span data-i18n="toolMetronome">Nhịp (Metronome)</span>
+            <span id="metro-leds" class="metro-leds" aria-hidden="true">
+              <i class="led"></i><i class="led"></i><i class="led"></i><i class="led"></i>
+            </span>
+          </div>
+          <div class="inline-row">
+            <button id="btn-metronome" class="btn btn-xs btn-surface" data-i18n="metroOn">Bật</button>
+            <input id="bpm-input" type="number" min="40" max="220" value="100" class="num-input mono" aria-label="BPM" />
+            <span class="unit-text">BPM</span>
+          </div>
+        </div>
+
+        <!-- Key Labels & Keyboard Hints -->
+        <div class="tool-group">
+          <span class="tool-label" data-i18n="toolKeyDisplay">Hiển thị phím</span>
+          <div class="inline-row">
+            <button id="btn-toggle-labels" class="btn btn-xs btn-surface active" data-i18n="lblNotes">Nốt (C4)</button>
+            <button id="btn-toggle-solfege" class="btn btn-xs btn-surface" data-i18n="lblSolfege">Đô-Rê-Mi</button>
+            <button id="btn-toggle-shortcuts" class="btn btn-xs btn-surface active" data-i18n="lblShortcuts">Phím tắt</button>
+          </div>
+        </div>
+
+        <!-- Scale Helper Custom Dropdowns -->
+        <div class="tool-group">
+          <span class="tool-label" data-i18n="toolScale">Gợi ý Âm giai</span>
+          <div class="inline-row">
+            <div class="custom-select custom-select-sm" id="cs-scale-root" data-value="none">
+              <button type="button" class="cs-trigger" aria-haspopup="listbox" aria-expanded="false">
+                <span class="cs-label" data-i18n="scaleOff">Tắt</span>
+                <svg class="svg-chevron" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9" /></svg>
+              </button>
+              <div class="cs-menu glass-panel" role="listbox">
+                <button type="button" class="cs-option selected" data-value="none" role="option" data-i18n="scaleOff">Tắt</button>
+                <button type="button" class="cs-option" data-value="C" role="option">C (Đô)</button>
+                <button type="button" class="cs-option" data-value="D" role="option">D (Rê)</button>
+                <button type="button" class="cs-option" data-value="E" role="option">E (Mi)</button>
+                <button type="button" class="cs-option" data-value="F" role="option">F (Fa)</button>
+                <button type="button" class="cs-option" data-value="G" role="option">G (Sol)</button>
+                <button type="button" class="cs-option" data-value="A" role="option">A (La)</button>
+                <button type="button" class="cs-option" data-value="B" role="option">B (Si)</button>
+              </div>
+            </div>
+
+            <div class="custom-select custom-select-sm" id="cs-scale-type" data-value="major">
+              <button type="button" class="cs-trigger" aria-haspopup="listbox" aria-expanded="false">
+                <span class="cs-label" data-i18n="scaleMajor">Trưởng</span>
+                <svg class="svg-chevron" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9" /></svg>
+              </button>
+              <div class="cs-menu glass-panel" role="listbox">
+                <button type="button" class="cs-option selected" data-value="major" role="option" data-i18n="scaleMajor">Trưởng</button>
+                <button type="button" class="cs-option" data-value="minor" role="option" data-i18n="scaleMinor">Thứ</button>
+                <button type="button" class="cs-option" data-value="pentatonic" role="option" data-i18n="scalePentatonic">Ngũ cung</button>
+                <button type="button" class="cs-option" data-value="blues" role="option" data-i18n="scaleBlues">Blues</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Range, Octave, Sustain -->
+        <div class="tool-group">
+          <span class="tool-label" data-i18n="toolRangePedal">Quãng & Bàn đạp</span>
+          <div class="inline-row">
+            <button id="btn-oct-down" class="btn btn-xs btn-surface">Oct -</button>
+            <span id="octave-display" class="mono oct-badge">C3–C6</span>
+            <button id="btn-oct-up" class="btn btn-xs btn-surface">Oct +</button>
+            <button id="btn-sustain" class="btn btn-xs btn-surface">Sustain</button>
+          </div>
+        </div>
+
+        <!-- Volume & Reverb -->
+        <div class="tool-group">
+          <label class="tool-label" for="volume-slider" data-i18n="toolVolReverb">Âm lượng & Độ vang</label>
+          <div class="inline-row">
+            <span class="slider-tag" data-i18n="volTag">Vol</span>
+            <input id="volume-slider" type="range" min="0" max="1" step="0.02" value="0.8" />
+            <span class="slider-tag" data-i18n="reverbTag">Vang</span>
+            <input id="reverb-slider" type="range" min="0" max="0.8" step="0.05" value="0.25" />
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Interactive Piano Keyboard Deck -->
+    <footer class="piano-deck glass-panel">
+      <div class="piano-nav-strip">
+        <span class="midi-status" id="midi-status" data-i18n="midiReady">Cảm ứng đa điểm & Bàn phím máy tính</span>
+        <div class="piano-controls-right">
+          <div class="piano-size-quick simple-or-hidden-tools">
+            <span data-i18n="quickKeySize">Cỡ phím:</span>
+            <button class="btn btn-xs btn-surface size-quick-btn" data-size="compact" data-i18n="sizeCompactShort">Nhỏ</button>
+            <button class="btn btn-xs btn-surface size-quick-btn active" data-size="medium" data-i18n="sizeMediumShort">Vừa</button>
+            <button class="btn btn-xs btn-surface size-quick-btn" data-size="large" data-i18n="sizeLargeShort">Lớn</button>
+            <button class="btn btn-xs btn-surface size-quick-btn" data-size="xl" data-i18n="sizeXlShort">Rộng</button>
+          </div>
+          <div class="piano-range-presets">
+            <span class="hide-sm" data-i18n="octaveCount">Số quãng:</span>
+            <button class="btn btn-xs btn-surface range-btn" data-octaves="2">2 Oct</button>
+            <button class="btn btn-xs btn-surface range-btn" data-octaves="3">3 Oct</button>
+            <button class="btn btn-xs btn-surface range-btn active" data-octaves="4">4 Oct</button>
+            <button class="btn btn-xs btn-surface range-btn" data-octaves="5">5 Oct</button>
+          </div>
+        </div>
+      </div>
+      <div class="piano-scroll-container" id="piano-scroll-container">
+        <div class="piano-keyboard" id="piano-keyboard" role="application" aria-label="Bàn phím Piano"></div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Song Library Modal (Includes Import Song Button) -->
+  <div id="modal-songs" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-songs-title">
+    <div class="modal-card glass-panel">
+      <div class="modal-header">
+        <h2 id="modal-songs-title" data-i18n="modalSongsTitle">Thư viện Bài hát</h2>
+        <div class="modal-header-actions">
+          <button id="btn-import-song" class="btn btn-primary btn-xs">
+            <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19" />
+              <line x1="5" y1="12" x2="19" y2="12" />
+            </svg>
+            <span data-i18n="importSong">Nhập bài mới</span>
+          </button>
+          <button class="btn btn-surface btn-xs modal-close" data-close="modal-songs" data-i18n="close">Đóng</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div class="song-filters">
+          <button class="filter-chip active" data-level="all" data-i18n="filterAll">Tất cả</button>
+          <button class="filter-chip" data-level="beginner" data-i18n="filterBeginner">Cơ bản</button>
+          <button class="filter-chip" data-level="intermediate" data-i18n="filterIntermediate">Trung cấp</button>
+          <button class="filter-chip" data-level="custom" data-i18n="filterCustom">Bài đã nhập</button>
+        </div>
+        <div id="song-list" class="song-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Import Song Modal -->
+  <div id="modal-import" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-import-title">
+    <div class="modal-card glass-panel modal-lg">
+      <div class="modal-header">
+        <h2 id="modal-import-title" data-i18n="modalImportTitle">Nhập bài hát mới</h2>
+        <button class="btn btn-surface btn-xs modal-close" data-close="modal-import" data-i18n="close">Đóng</button>
+      </div>
+      <div class="modal-body import-body">
+        <div class="import-tabs">
+          <button class="tab-btn active" data-tab="text" data-i18n="tabText">Nhập nốt nhanh (Text)</button>
+          <button class="tab-btn" data-tab="file" data-i18n="tabFile">Tải file (.mid / .json)</button>
+        </div>
+
+        <div id="tab-text" class="tab-pane active">
+          <div class="form-row">
+            <div class="form-field">
+              <label for="import-title" data-i18n="importTitleLabel">Tên bài hát</label>
+              <input id="import-title" type="text" class="text-input" data-i18n-placeholder="importTitlePlaceholder" placeholder="Ví dụ: Giai điệu của tôi" />
+            </div>
+            <div class="form-field form-field-sm">
+              <label for="import-bpm">BPM</label>
+              <input id="import-bpm" type="number" class="text-input mono" value="110" min="40" max="240" />
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="import-notes"><span data-i18n="importNotesLabel">Chuỗi nốt nhạc</span> <span class="label-hint" data-i18n="importNotesHint">(Định dạng: Nốt:Độ_dài, cách nhau bằng dấu cách. Độ dài mặc định = 1 phách, - = nghỉ)</span></label>
+            <textarea id="import-notes" class="textarea-input mono" rows="5" placeholder="C4:1 D4:1 E4:1 C4:1 E4:1 F4:1 G4:2&#10;G4:0.5 A4:0.5 G4:0.5 F4:0.5 E4:1 C4:1"></textarea>
+          </div>
+          <div class="import-help" data-i18n="importHelp">
+            Mẹo: Hỗ trợ nốt thăng (C#4, F#5), giáng (Bb4), nghỉ (-:1), và tay trái/phải (C3:2@L hoặc E5:1@R).
+          </div>
+          <div class="modal-actions">
+            <button id="btn-load-sample-import" class="btn btn-surface" data-i18n="btnLoadSample">Điền ví dụ mẫu</button>
+            <button id="btn-submit-text-import" class="btn btn-primary" data-i18n="btnSaveOpen">Lưu & Mở bài hát</button>
+          </div>
+        </div>
+
+        <div id="tab-file" class="tab-pane">
+          <div class="file-dropzone" id="file-dropzone">
+            <input id="import-file-input" type="file" accept=".mid,.midi,.json" hidden />
+            <p class="drop-title" data-i18n="dropTitle">Kéo thả file .MID / .MIDI hoặc .JSON vào đây</p>
+            <p class="drop-sub" data-i18n="dropSub">Hoặc bấm để chọn file từ máy tính / điện thoại</p>
+            <button id="btn-browse-file" class="btn btn-primary" data-i18n="btnBrowseFile">Chọn file</button>
+          </div>
+          <div id="file-import-status" class="import-status"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
